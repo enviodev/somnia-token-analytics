@@ -12,12 +12,13 @@ describe("ERC20 tokens", () => {
   it("tracks supply, balances, holders and volume", async (t) => {
     const indexer = createTestIndexer();
     const [alice, bob] = [Addresses.mockAddresses[0]!, Addresses.mockAddresses[1]!];
-    // Blocks after the ERC20 start block in config.yaml
+    // Blocks after the ERC20 start block in config.yaml. One block per transfer:
+    // since envio 3.19, simulated events in one block share that block's timestamp.
     const transfer = (from: `0x${string}`, to: `0x${string}`, value: bigint, timestamp: number) => ({
       contract: "ERC20" as const,
       event: "Transfer" as const,
       srcAddress: USDC,
-      block: { number: 80_000_000, timestamp },
+      block: { number: 80_000_000 + timestamp, timestamp },
       params: { from, to, value },
     });
 
